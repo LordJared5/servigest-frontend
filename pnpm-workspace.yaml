@@ -1,0 +1,4 @@
+# Solo configuración de pnpm 12 (permitir el script de build de esbuild).
+# No define paquetes: este repositorio es un proyecto único, no un monorepo.
+allowBuilds:
+  esbuild: true
