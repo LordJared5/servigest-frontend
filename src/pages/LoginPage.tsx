@@ -51,6 +51,8 @@ export function PaginaInicioSesion() {
   return (
     <div className="auth-layout">
       <section className="auth-hero" aria-hidden="true">
+        <span className="auth-orbit" />
+        <span className="auth-line" />
         <div className="auth-brand">
           <span className="brand-mark brand-mark-light">SG</span>
           <span>ServiGestión</span>
@@ -62,15 +64,15 @@ export function PaginaInicioSesion() {
             solo expediente operativo.
           </p>
           <ul className="auth-points">
-            <li>Flujo auditable de estados</li>
-            <li>Notificaciones en tiempo real</li>
-            <li>Indicadores de carga y cumplimiento</li>
+            <li><span className="auth-points__numero">01</span> Flujo auditable de estados</li>
+            <li><span className="auth-points__numero">02</span> Notificaciones en tiempo real</li>
+            <li><span className="auth-points__numero">03</span> Indicadores de carga y cumplimiento</li>
           </ul>
         </div>
         <div className="auth-doc-code">BITÁCORA / SG-EC · GUAYAQUIL</div>
       </section>
 
-      <section className="auth-panel">
+      <main className="auth-panel">
         <div className="auth-mobile-brand">
           <span className="brand-mark">SG</span>
           <span>ServiGestión</span>
@@ -119,7 +121,7 @@ export function PaginaInicioSesion() {
           </div>
         </div>
         <p className="auth-footnote">ServiGestión · Proyecto DAW 2026</p>
-      </section>
+      </main>
     </div>
   );
 }
