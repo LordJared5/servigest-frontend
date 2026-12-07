@@ -6,8 +6,9 @@
  */
 
 import { lazy, Suspense } from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import { RequiereAutenticacion } from '../auth/RequireAuth';
+import { LandingPage } from '../landing/LandingPage';
 import { CargadorPantallaCompleta } from '../components/Feedback';
 import { Estructura } from '../components/Layout';
 import { PaginaNoEncontrada } from '../pages/NotFoundPage';
@@ -111,7 +112,7 @@ export function Aplicacion() {
   return (
     <Suspense fallback={<CargadorPantallaCompleta label="Cargando módulo…" />}>
       <Routes>
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<PaginaInicioSesion />} />
         <Route path="/forgot-password" element={<PaginaOlvidarContrasena />} />
         <Route path="/reset-password" element={<PaginaRestablecerContrasena />} />

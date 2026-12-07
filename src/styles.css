@@ -125,40 +125,41 @@
 }
 
 :root {
-  --paper: #e9eeec;
-  --paper-2: #f2f6f4;
-  --paper-3: #fbfcfb;
-  --ink: #14201f;
-  --ink-2: #2b3b38;
-  --ink-3: #526460;
-  --ink-4: #5f716c;
-  --petrol-950: #0b222b;
-  --petrol-900: #0f2d38;
-  --petrol-800: #163b4a;
-  --petrol-700: #1f4b5b;
-  --action: #b84d14;
-  --action-hover: #9c3d0b;
-  --action-ink: #fffaf5;
-  --orange-soft: #f6e5da;
-  --line: #c9d2cf;
-  --line-strong: #a9b8b4;
-  --success: #176b4d;
-  --success-bg: #e0efe7;
-  --warning: #7a4a00;
-  --warning-bg: #fbead2;
-  --danger: #97271b;
-  --danger-bg: #f5e2df;
-  --info: #1f4b5b;
-  --info-bg: #e1ecef;
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius: 6px;
-  --radius-lg: 8px;
-  --shadow-paper: 0 1px 0 rgba(20, 32, 31, 0.05), 0 14px 28px -26px rgba(20, 32, 31, 0.38);
-  --shadow-raised: 0 18px 42px -24px rgba(11, 34, 43, 0.45);
-  --font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
-  --font-condensed: 'IBM Plex Sans Condensed', 'Segoe UI', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+  /* Rediseño editorial 2026 — paleta exclusiva */
+  --paper: #EDEEEE;
+  --paper-2: #F6F6F5;
+  --paper-3: #FFFFFF;
+  --ink: #5D5C61;
+  --ink-2: #5D5C61;
+  --ink-3: #5D5C61;
+  --ink-4: #5D5C61;
+  --petrol-950: #5D5C61;
+  --petrol-900: #F6F6F5;
+  --petrol-800: #557A95;
+  --petrol-700: #557A95;
+  --action: #557A95;
+  --action-hover: #456579;
+  --action-ink: #FFFFFF;
+  --orange-soft: rgba(177, 166, 150, 0.16);
+  --line: #D8D6D3;
+  --line-strong: #D8D6D3;
+  --success: #557A95;
+  --success-bg: rgba(115, 149, 174, 0.12);
+  --warning: #5D5C61;
+  --warning-bg: rgba(177, 166, 150, 0.16);
+  --danger: #5D5C61;
+  --danger-bg: rgba(177, 166, 150, 0.12);
+  --info: #557A95;
+  --info-bg: rgba(115, 149, 174, 0.12);
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --shadow-paper: 0 1px 2px rgba(93, 92, 97, 0.06);
+  --shadow-raised: 0 10px 30px -20px rgba(93, 92, 97, 0.18);
+  --font-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-condensed: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'Inter', 'Segoe UI', system-ui, sans-serif;
 }
 
 *,

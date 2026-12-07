@@ -12,6 +12,7 @@ import { usarAutenticacion } from '../auth/AuthContext';
 import { usarAviso } from '../components/Toast';
 import { BloqueVacio, BloqueError, BloqueCarga } from '../components/Feedback';
 import { Etiqueta, Tarjeta, Modal, EncabezadoPagina } from '../components/Ui';
+import { Icono, type NombreIcono } from '../components/Icon';
 import { api } from '../lib/api';
 import type {
   Feriado,
@@ -32,11 +33,11 @@ type Pestana = 'especialidades' | 'categorias' | 'parametros' | 'feriados';
 /**
  * Constante TABS de configuración de CatalogsPage.
  */
-const TABS: Array<{ id: Pestana; label: string }> = [
-  { id: 'especialidades', label: 'Especialidades' },
-  { id: 'categorias', label: 'Categorías de servicio' },
-  { id: 'parametros', label: 'Parámetros' },
-  { id: 'feriados', label: 'Feriados' },
+const TABS: Array<{ id: Pestana; label: string; icono: NombreIcono; indice: string }> = [
+  { id: 'especialidades', label: 'Especialidades', icono: 'book', indice: '01' },
+  { id: 'categorias', label: 'Categorías de servicio', icono: 'ticket', indice: '02' },
+  { id: 'parametros', label: 'Parámetros', icono: 'shield', indice: '03' },
+  { id: 'feriados', label: 'Feriados', icono: 'clock', indice: '04' },
 ];
 
 /**
@@ -337,7 +338,9 @@ export function PaginaCatalogos() {
             className={combinarClases('tab', tab === item.id && 'active')}
             onClick={() => setTab(item.id)}
           >
-            {item.label}
+            <span className="tab__indice" aria-hidden="true">{item.indice}</span>
+            <Icono name={item.icono} size={16} />
+            <span>{item.label}</span>
           </button>
         ))}
       </div>
@@ -368,7 +371,7 @@ export function PaginaCatalogos() {
                       <td><strong>{specialty.code}</strong></td>
                       <td>{specialty.name}</td>
                       <td>{specialty.description || '—'}</td>
-                      <td><Etiqueta tone={specialty.status === 'ACTIVA' ? 'success' : 'neutral'}>{specialty.status === 'ACTIVA' ? 'Activa' : 'Inactiva'}</Etiqueta></td>
+                      <td><Etiqueta tone={specialty.status === 'ACTIVA' ? 'success' : 'inactive'}>{specialty.status === 'ACTIVA' ? 'Activa' : 'Inactiva'}</Etiqueta></td>
                       {canManage && (
                         <td className="align-right">
                           <div className="row-actions">
@@ -415,7 +418,7 @@ export function PaginaCatalogos() {
                       <td>{category.name}</td>
                       <td>{category.specialty?.name ?? specialtiesQuery.data?.find((item) => item.id === category.specialtyId)?.name ?? '—'}</td>
                       <td><Etiqueta tone={`priority-${category.defaultPriority.toLowerCase()}`}>{ETIQUETAS_PRIORIDAD[category.defaultPriority]}</Etiqueta></td>
-                      <td><Etiqueta tone={category.status === 'ACTIVA' ? 'success' : 'neutral'}>{category.status === 'ACTIVA' ? 'Activa' : 'Inactiva'}</Etiqueta></td>
+                      <td><Etiqueta tone={category.status === 'ACTIVA' ? 'success' : 'inactive'}>{category.status === 'ACTIVA' ? 'Activa' : 'Inactiva'}</Etiqueta></td>
                       {canManage && (
                         <td className="align-right">
                           <div className="row-actions">
@@ -460,7 +463,9 @@ export function PaginaCatalogos() {
                       <td>{item.description || '—'}</td>
                       {canManage && (
                         <td className="align-right">
-                          <button type="button" className="btn btn-ghost btn-sm" onClick={() => openParameter(item)}>Editar</button>
+                          <div className="row-actions">
+                            <button type="button" className="btn btn-ghost btn-sm" onClick={() => openParameter(item)}>Editar</button>
+                          </div>
                         </td>
                       )}
                     </tr>
@@ -522,7 +527,9 @@ export function PaginaCatalogos() {
                       <td>{holiday.name}</td>
                       {canManage && (
                         <td className="align-right">
-                          <button type="button" className="btn btn-danger btn-sm" onClick={() => void removeHoliday(holiday)}>Eliminar</button>
+                          <div className="row-actions">
+                            <button type="button" className="btn btn-danger btn-sm" onClick={() => void removeHoliday(holiday)}>Eliminar</button>
+                          </div>
                         </td>
                       )}
                     </tr>

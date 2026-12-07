@@ -53,7 +53,7 @@ export function PaginaInicioSesion() {
       <section className="auth-hero" aria-hidden="true">
         <div className="auth-brand">
           <span className="brand-mark brand-mark-light">SG</span>
-          <span>ServiGest Ecuador</span>
+          <span>ServiGestión</span>
         </div>
         <div className="auth-copy">
           <h1>Cada solicitud, en su lugar.</h1>
@@ -73,7 +73,7 @@ export function PaginaInicioSesion() {
       <section className="auth-panel">
         <div className="auth-mobile-brand">
           <span className="brand-mark">SG</span>
-          <span>ServiGest Ecuador</span>
+          <span>ServiGestión</span>
         </div>
         <div className="auth-card">
           <div className="auth-heading">
@@ -118,7 +118,7 @@ export function PaginaInicioSesion() {
             <Link to="/forgot-password">¿Olvidaste tu contraseña?</Link>
           </div>
         </div>
-        <p className="auth-footnote">ServiGest Ecuador · Proyecto DAW 2026</p>
+        <p className="auth-footnote">ServiGestión · Proyecto DAW 2026</p>
       </section>
     </div>
   );

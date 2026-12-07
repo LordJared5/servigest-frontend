@@ -11,6 +11,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { Aplicacion } from './app/App';
 import { ProveedoresAplicacion } from './app/providers';
 import './styles.css';
+import './theme.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

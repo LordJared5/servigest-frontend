@@ -239,7 +239,7 @@ export function PaginaUsuarios() {
                     </td>
                     <td><Etiqueta tone="neutral">{ETIQUETAS_ROL[item.role]}</Etiqueta></td>
                     <td>
-                      <Etiqueta tone={item.status === 'ACTIVO' ? 'success' : 'neutral'}>
+                      <Etiqueta tone={item.status === 'ACTIVO' ? 'success' : 'inactive'}>
                         {item.status === 'ACTIVO' ? 'Activo' : 'Inactivo'}
                       </Etiqueta>
                     </td>

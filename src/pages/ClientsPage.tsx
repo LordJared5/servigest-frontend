@@ -416,7 +416,7 @@ export function PaginaClientes() {
                     <strong>{client.businessName}</strong>
                     <small>{client.ruc}</small>
                   </span>
-                  <Etiqueta tone={client.status === 'ACTIVO' ? 'success' : 'neutral'}>
+                  <Etiqueta tone={client.status === 'ACTIVO' ? 'success' : 'inactive'}>
                     {client.status === 'ACTIVO' ? 'Activo' : 'Inactivo'}
                   </Etiqueta>
                 </button>
@@ -495,7 +495,7 @@ export function PaginaClientes() {
                     >
                       <div className="row-between">
                         <strong>{site.name}</strong>
-                        <Etiqueta tone={site.status === 'ACTIVA' ? 'success' : 'neutral'}>
+                        <Etiqueta tone={site.status === 'ACTIVA' ? 'success' : 'inactive'}>
                           {site.status === 'ACTIVA' ? 'Activa' : 'Inactiva'}
                         </Etiqueta>
                       </div>
@@ -554,7 +554,7 @@ export function PaginaClientes() {
                               <td>{asset.assetType || '—'}</td>
                               <td>{asset.serialNumber || '—'}</td>
                               <td>
-                                <Etiqueta tone={asset.status === 'OPERATIVO' ? 'success' : 'danger'}>
+                                <Etiqueta tone={asset.status === 'OPERATIVO' ? 'success' : 'inactive'}>
                                   {asset.status === 'OPERATIVO' ? 'Operativo' : 'Fuera de servicio'}
                                 </Etiqueta>
                               </td>

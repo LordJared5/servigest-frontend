@@ -13,7 +13,7 @@ import { BloqueVacio, BloqueError, BloqueCarga } from '../components/Feedback';
 import { Etiqueta, Tarjeta, Modal, EncabezadoPagina, Paginacion } from '../components/Ui';
 import { api } from '../lib/api';
 import type { Especialidad, Tecnico, Usuario } from '../lib/types';
-import { combinarClases, mensajeError, formatearFechaHora } from '../lib/utils';
+import { combinarClases, mensajeError, formatearFecha } from '../lib/utils';
 
 /**
  * Constante LEVELS de configuración de TechniciansPage.
@@ -282,10 +282,11 @@ export function PaginaTecnicos() {
                         <small>{technician.employeeCode} · {technician.user.email}</small>
                       </td>
                       <td>
-                        <div className="tag-list">
+                        <div className="tag-list specialties-list">
                           {technician.specialties.map((specialty) => (
                             <span className="tag" key={specialty.specialtyId}>
-                              {specialty.name} · {LEVEL_LABELS[specialty.level]}
+                              <span className="tag__nombre">{specialty.name}</span>
+                              <small>{LEVEL_LABELS[specialty.level]}</small>
                             </span>
                           ))}
                         </div>
@@ -302,15 +303,15 @@ export function PaginaTecnicos() {
                         </div>
                       </td>
                       <td>
-                        <Etiqueta tone={technician.availability === 'DISPONIBLE' ? 'success' : 'neutral'}>
+                        <Etiqueta tone={technician.availability === 'DISPONIBLE' ? 'success' : 'inactive'}>
                           {technician.availability === 'DISPONIBLE' ? 'Disponible' : 'No disponible'}
                         </Etiqueta>
                       </td>
                       <td>
-                        <Etiqueta tone={technician.user.status === 'ACTIVO' ? 'success' : 'neutral'}>
+                        <Etiqueta tone={technician.user.status === 'ACTIVO' ? 'success' : 'inactive'}>
                           {technician.user.status === 'ACTIVO' ? 'Activo' : 'Inactivo'}
                         </Etiqueta>
-                        <small>Alta: {formatearFechaHora(technician.createdAt)}</small>
+                        <small className="alta-fecha">Alta: {formatearFecha(technician.createdAt)}</small>
                       </td>
                       {canManage && (
                         <td className="align-right">

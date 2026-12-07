@@ -6,7 +6,7 @@
  */
 
 import { useState } from 'react';
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import type { Rol } from '@servigest/shared';
 import { usarAutenticacion } from '../auth/AuthContext';
 import { usarNotificaciones } from '../hooks/useNotifications';
@@ -56,50 +56,28 @@ const NAV_ITEMS: ElementoNavegacion[] = [
 ];
 
 /**
- * Constante TITLES de configuración de Layout.
- */
-/**
- * Constante TITLES de configuración de Layout.
- */
-const TITLES: Array<{ match: RegExp; title: string }> = [
-  { match: /^\/dashboard/, title: 'Dashboard' },
-  { match: /^\/solicitudes\/nueva/, title: 'Nueva solicitud' },
-  { match: /^\/solicitudes\/[^/]+/, title: 'Detalle de solicitud' },
-  { match: /^\/solicitudes/, title: 'Solicitudes' },
-  { match: /^\/notificaciones/, title: 'Notificaciones' },
-  { match: /^\/admin\/usuarios/, title: 'Usuarios' },
-  { match: /^\/admin\/clientes/, title: 'Clientes y sedes' },
-  { match: /^\/admin\/tecnicos/, title: 'Técnicos' },
-  { match: /^\/admin\/catalogos/, title: 'Catálogos y parámetros' },
-  { match: /^\/perfil/, title: 'Mi perfil' },
-];
-
-/**
  * Realiza la operación Estructura en Layout.
  */
 export function Estructura() {
   const { user, cerrarSesion } = usarAutenticacion();
   const { cantidadNoLeidas, conectado } = usarNotificaciones();
   const [menuOpen, setMenuOpen] = useState(false);
-  const location = useLocation();
   const navigate = useNavigate();
 
   // Condición: !user.
   if (!user) return null;
 
-  const title = TITLES.find((item) => item.match.test(location.pathname))?.title ?? 'ServiGest';
   const items = NAV_ITEMS.filter((item) => !item.roles || item.roles.includes(user.role));
-  const groups = NAV_SECTIONS.map((section, index) => ({
-    section,
-    index,
-    items: items.filter((item) => item.section === section),
-  })).filter((group) => group.items.length > 0);
   const today = new Intl.DateTimeFormat('es-EC', {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
   }).format(new Date());
-
+  const groups = NAV_SECTIONS.map((section, index) => ({
+    section,
+    index,
+    items: items.filter((item) => item.section === section),
+  })).filter((group) => group.items.length > 0);
   const handleLogout = async () => {
     await cerrarSesion();
     navigate('/login', { replace: true });
@@ -111,7 +89,7 @@ export function Estructura() {
         <div className="brand">
           <span className="brand-mark">SG</span>
           <div>
-            <strong>ServiGest</strong>
+            <strong>ServiGestión</strong>
             <small>Bitácora de servicio</small>
           </div>
         </div>
@@ -160,10 +138,6 @@ export function Estructura() {
             <span className={combinarClases('dot', conectado ? 'dot-online' : 'dot-offline')} />
             {conectado ? 'Notificaciones en vivo' : 'Reconectando…'}
           </div>
-          <button type="button" className="nav-link logout" onClick={handleLogout}>
-            <Icono name="logout" />
-            <span>Cerrar sesión</span>
-          </button>
         </div>
       </aside>
 
@@ -186,10 +160,6 @@ export function Estructura() {
           >
             <Icono name="menu" />
           </button>
-          <div className="topbar-doc">
-            <h2>{title}</h2>
-            <span className="topbar-folio">Registro operativo · {today}</span>
-          </div>
           <div className="topbar-user">
             <span className="avatar" aria-hidden="true">
               {user.fullName
@@ -202,6 +172,7 @@ export function Estructura() {
             <div className="topbar-user-info">
               <strong>{user.fullName}</strong>
               <span>{ETIQUETAS_ROL[user.role]}</span>
+              <span className="topbar-folio">Registro operativo · {today}</span>
             </div>
           </div>
           <button type="button" className="topbar-logout" onClick={handleLogout} aria-label="Cerrar sesión">
