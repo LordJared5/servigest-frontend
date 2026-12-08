@@ -29,11 +29,11 @@ export function Hero() {
             responsables definidos y decisiones bien fundamentadas.
           </p>
           <div className="lp-hero__acciones">
-            <Boton href="#contacto" icon="arrow" iconEnd>
-              Solicitar demo
+            <Boton href="/login" icon="arrow" iconEnd>
+              Iniciar sesión
             </Boton>
-            <Boton href="#proyectos" variant="secondary">
-              Ver la plataforma
+            <Boton href="#contacto" variant="secondary">
+              Solicitar demo
             </Boton>
           </div>
         </div>

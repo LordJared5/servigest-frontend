@@ -69,8 +69,8 @@ export function Cabecera({ activo }: Props) {
             </a>
           ))}
           <div className="lp-nav__acciones">
-            <Boton href="#contacto" size="sm">
-              Solicitar demo
+            <Boton href="/login" size="sm">
+              Iniciar sesión
             </Boton>
           </div>
         </nav>

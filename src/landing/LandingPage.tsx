@@ -134,8 +134,8 @@ export function LandingPage() {
               <p>Conoce la plataforma con datos reales y sin compromiso. Tu equipo merece menos ruido y más resultados.</p>
             </div>
             <div className="lp-cta__acciones">
-              <Boton href="#contacto" size="lg" icon="arrow" iconEnd>Solicitar demo</Boton>
-              <Boton href="/login" size="lg" variant="ghost">Iniciar sesión</Boton>
+              <Boton href="/login" size="lg" variant="light" icon="arrow" iconEnd>Iniciar sesión</Boton>
+              <Boton href="#contacto" size="lg" variant="outline">Solicitar demo</Boton>
             </div>
           </div>
         </section>

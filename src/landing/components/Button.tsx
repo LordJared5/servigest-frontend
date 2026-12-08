@@ -6,7 +6,7 @@
 import type { ReactNode } from 'react';
 import { IconoLanding, type NombreIconoLanding } from './Icon';
 
-type Variante = 'primary' | 'secondary' | 'ghost';
+type Variante = 'primary' | 'secondary' | 'ghost' | 'light' | 'outline';
 type Tamano = 'sm' | 'md' | 'lg';
 
 type Props = {

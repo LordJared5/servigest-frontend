@@ -101,6 +101,10 @@ section[id] { scroll-margin-top: 88px; }
 .lp-btn--secondary:hover { color: var(--lp-accent-deep); }
 .lp-btn--ghost { background: #fff; color: var(--lp-accent-ink); border-color: #fff; }
 .lp-btn--ghost:hover { background: var(--lp-alt); }
+.lp-btn--light { background: #fff; color: var(--lp-accent-ink); border-color: #fff; }
+.lp-btn--light:hover { background: var(--lp-alt); border-color: var(--lp-alt); transform: translateY(-2px); }
+.lp-btn--outline { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.65); }
+.lp-btn--outline:hover { background: rgba(255, 255, 255, 0.14); border-color: #fff; }
 .lp-btn--sm { min-height: 38px; padding: 0 20px; font-size: 11px; }
 .lp-btn--lg { min-height: 44px; padding: 0 26px; font-size: 12px; }
 .lp-btn:disabled, .lp-btn.is-loading { opacity: 0.55; cursor: not-allowed; transform: none; }
