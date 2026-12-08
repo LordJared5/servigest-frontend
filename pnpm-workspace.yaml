@@ -1,4 +1,14 @@
 # Solo configuración de pnpm 12 (permitir el script de build de esbuild).
-# No define paquetes: este repositorio es un proyecto único, no un monorepo.
+packages:
+  - .
+  - servigest-backend
+  - packages/shared
+  - servigest-backend/packages/shared
+
+# El frontend y la API viven en un único workspace y mantienen sus contratos
+# compartidos explícitos en cada paquete shared.
 allowBuilds:
+  '@prisma/client': true
+  '@prisma/engines': true
   esbuild: true
+  prisma: true

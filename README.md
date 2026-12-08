@@ -17,6 +17,31 @@ cp .env.example .env
 corepack pnpm dev
 ```
 
+### Monorepo local
+
+La API está en `servigest-backend/` y forma parte del mismo workspace. Configura
+primero `servigest-backend/.env` a partir de `servigest-backend/.env.example` y
+asegúrate de tener PostgreSQL disponible. Después, desde la raíz:
+
+```bash
+corepack pnpm install
+corepack pnpm --dir servigest-backend prisma:generate
+corepack pnpm --dir servigest-backend exec prisma migrate deploy
+corepack pnpm dev:all
+```
+
+El frontend queda en `http://localhost:5173` y la API en
+`http://localhost:3000/api`. Para ejecutar cada servicio por separado:
+
+```bash
+corepack pnpm dev       # frontend
+corepack pnpm dev:api   # API
+```
+
+Los comandos de calidad también están disponibles desde la raíz:
+`corepack pnpm typecheck`, `corepack pnpm typecheck:api`, `corepack pnpm build`
+y `corepack pnpm test:api`.
+
 Por defecto Vite sirve en `http://localhost:5173` y redirige `/api` a
 `http://localhost:3000` (configurable con `VITE_PROXY_TARGET`). Así no se necesita
 CORS en desarrollo. Para apuntar a otra API, cambiar `VITE_API_URL` en `.env`.

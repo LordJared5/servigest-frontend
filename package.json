@@ -5,12 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:api": "pnpm --dir servigest-backend dev",
+    "dev:all": "pnpm --parallel --filter servigest-web --filter servigest-api dev",
     "build:shared": "tsc -p packages/shared/tsconfig.json",
-    "build": "pnpm build:shared && tsc --noEmit && vite build",
+    "build": "corepack pnpm build:shared && tsc --noEmit && vite build",
+    "build:api": "pnpm --dir servigest-backend build",
     "preview": "vite preview",
-    "typecheck": "pnpm build:shared && tsc --noEmit",
+    "typecheck": "corepack pnpm build:shared && tsc --noEmit",
+    "typecheck:api": "pnpm --dir servigest-backend typecheck",
+    "test:api": "pnpm --dir servigest-backend test",
     "test:e2e": "playwright test --config playwright.config.ts",
-    "typecheck:e2e": "pnpm build:shared && tsc -p e2e/tsconfig.json --noEmit"
+    "typecheck:e2e": "corepack pnpm build:shared && tsc -p e2e/tsconfig.json --noEmit"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
