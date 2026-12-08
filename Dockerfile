@@ -6,7 +6,8 @@ RUN corepack enable
 # El link a packages/shared necesita que el directorio exista antes de instalar.
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY packages/shared/package.json packages/shared/package.json
-RUN pnpm install --frozen-lockfile
+# pnpm 12 bloquea scripts de build por defecto: autorizar esbuild explícitamente.
+RUN pnpm install --frozen-lockfile --allow-build=esbuild
 
 COPY packages/shared packages/shared
 COPY index.html vite.config.ts tsconfig.json playwright.config.ts ./
