@@ -6,17 +6,22 @@
    ========================================================================== */
 
 :root {
-  --serif: 'Cormorant Garamond', Georgia, serif;
-  --sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  /* Material-style semantic roles: components should consume roles, not hues. */
+  --serif: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --sans: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
   --accent: #557a95;
   --accent-deep: #456579;
   --support: #7395ae;
-  --taupe: #b1a296;
-  --edge: #d8d6d3;
-  --text: #5d5c61;
+  --taupe: #6e6b73;
+  --edge: #c9c7c5;
+  --text: #29272b;
   --text-soft: #5d5c61;
-  --bg: #edeEEE;
-  --bg-alt: #f6f6f5;
+  --bg: #f7f7f6;
+  --bg-alt: #ffffff;
+  --surface: #ffffff;
+  --surface-variant: #eeedeb;
+  --on-primary: #ffffff;
+  --outline: #76747a;
   /* Semántica suave solicitada: activo = verde apagado, inactivo/cancelada = rojo apagado */
   --ok-bg: #e7f0ea;
   --ok-ink: #3f6b54;
@@ -33,14 +38,14 @@ body {
   color: var(--text);
   font-family: var(--sans);
   font-size: 15px;
-  font-weight: 300;
-  line-height: 1.7;
+  font-weight: 400;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2 {
   font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.15;
   letter-spacing: 0;
   color: var(--text);
@@ -85,8 +90,8 @@ h3, h4, strong, b {
   font-family: var(--sans);
   font-weight: 500;
   font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-transform: none;
   color: var(--text-soft);
 }
 
@@ -116,11 +121,10 @@ h3, h4, strong, b {
   font-family: var(--sans);
   font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  min-height: 40px;
-  padding: 0 24px;
-  border-radius: var(--radius-full);
+  letter-spacing: 0.01em;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
   border: 1px solid transparent;
   box-shadow: none;
 }
@@ -129,28 +133,25 @@ h3, h4, strong, b {
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-primary);
   box-shadow: none;
 }
 .btn-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
 .btn-ghost {
-  background: transparent;
+  background: var(--surface);
   border-color: transparent;
   color: var(--accent-deep);
-  padding-inline: 0;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+  padding-inline: 12px;
 }
 .btn-ghost:hover { background: transparent; color: var(--accent-deep); }
 .btn-danger {
-  background: transparent;
-  border-color: var(--edge);
-  color: var(--text);
+  background: var(--bad-bg);
+  border-color: var(--bad-line);
+  color: var(--bad-ink);
 }
 .btn-danger:hover { background: var(--bg-alt); border-color: var(--text-soft); }
-.btn-sm { min-height: 34px; padding: 0 16px; font-size: 12px; border-radius: var(--radius-full); }
-.icon-btn { border-radius: var(--radius-full); color: var(--text-soft); }
+.btn-sm { min-height: 40px; padding: 0 14px; font-size: 12px; border-radius: 8px; }
+.icon-btn { border-radius: 50%; color: var(--text-soft); }
 .icon-btn:hover,
 .icon-btn.danger:hover { background: var(--paper-2); border-color: var(--edge); color: var(--accent); }
 .link-button,
@@ -283,7 +284,7 @@ input[type='radio'] { accent-color: var(--accent); }
 .toggle:has(input:checked),
 .checkbox-field:has(input:checked) { background: rgba(85, 122, 149, 0.08); border-color: var(--accent); }
 
-.nav-link.active { box-shadow: inset 2px 0 0 var(--accent); color: var(--accent-deep); }
+.nav-link.active { color: var(--accent-deep); }
 .nav-link.active .nav-index { color: var(--accent-deep); }
 .nav-group-label span { color: var(--text); }
 .sidebar-note span { color: var(--text); }

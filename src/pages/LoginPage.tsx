@@ -81,7 +81,6 @@ export function PaginaInicioSesion() {
           <div className="auth-heading">
             <h2>Inicia sesión</h2>
             <p>Usa las credenciales asignadas por tu coordinador.</p>
-            <span className="auth-seal">Acceso restringido</span>
           </div>
 
           {error && (
