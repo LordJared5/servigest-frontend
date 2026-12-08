@@ -904,3 +904,16 @@ tbody td small { font-size: 11px; line-height: 1.4; color: var(--text-soft); }
   font-size: 12px;
 }
 .auth-footnote { font-size: 10px; letter-spacing: 0.12em; }
+
+/* Sidebar fijo: no se desplaza con el contenido ni deja huecos al bajar */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 30;
+}
+.main-column { margin-left: 232px; }
+@media (max-width: 980px) {
+  .main-column { margin-left: 0; }
+}
