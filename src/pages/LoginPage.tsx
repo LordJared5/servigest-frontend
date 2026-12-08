@@ -54,7 +54,6 @@ export function PaginaInicioSesion() {
         <span className="auth-orbit" />
         <span className="auth-line" />
         <div className="auth-brand">
-          <span className="brand-mark brand-mark-light">SG</span>
           <span>ServiGestión</span>
         </div>
         <div className="auth-copy">
@@ -74,7 +73,6 @@ export function PaginaInicioSesion() {
 
       <main className="auth-panel">
         <div className="auth-mobile-brand">
-          <span className="brand-mark">SG</span>
           <span>ServiGestión</span>
         </div>
         <div className="auth-card">

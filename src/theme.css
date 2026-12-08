@@ -180,15 +180,6 @@ h3, h4, strong, b {
   box-shadow: none;
 }
 .brand { border-bottom: 1px solid var(--edge); }
-.brand-mark,
-.brand-mark-light {
-  border: 1px solid var(--edge);
-  border-radius: 12px;
-  background: #fff;
-  color: var(--accent);
-  font-family: var(--sans);
-  font-weight: 500;
-}
 .brand strong {
   color: var(--text);
   font-family: var(--serif);
@@ -442,7 +433,6 @@ input:focus, select:focus, textarea:focus {
   padding: 64px;
 }
 .auth-brand { font-weight: 500; color: var(--text); }
-.auth-brand .brand-mark { color: var(--accent); }
 .auth-copy h1 {
   color: var(--text);
   font-family: var(--serif);

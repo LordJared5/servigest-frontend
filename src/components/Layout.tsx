@@ -87,7 +87,6 @@ export function Estructura() {
     <div className={combinarClases('app-shell', `role-${user.role.toLowerCase()}`)}>
       <aside className={combinarClases('sidebar', menuOpen && 'sidebar-open')}>
         <div className="brand">
-          <span className="brand-mark">SG</span>
           <div>
             <strong>ServiGestión</strong>
             <small>Bitácora de servicio</small>
