@@ -8,7 +8,7 @@ Los requisitos se numeran con `RF-` (funcionales), `RNF-` (no funcionales) y `RG
 
 | ID | Requisito |
 | :--- | :--- |
-| RF-01 | Iniciar sesión con correo y contraseña; devolver token de acceso JWT de 15 minutos y token de refresco de 7 días. |
+| RF-01 | Iniciar sesión con correo y contraseña; devolver token de accesoo JWT de 15 minutos y token de refresco de 7 días. |
 | RF-02 | Renovar el access token mediante `/auth/refresh` con rotación del refresh token. |
 | RF-03 | Cerrar sesión invalidando el token de refresco y limpiando la sesión local. |
 | RF-04 | Recuperación de contraseña: solicitud de restablecimiento y cambio mediante token con expiración; la respuesta no revela si el correo existe. |
