@@ -12,7 +12,7 @@ Los requisitos se numeran con `RF-` (funcionales), `RNF-` (no funcionales) y `RG
 | RF-02 | Renovar el access token mediante `/auth/refresh` con rotación del refresh token. |
 | RF-03 | Cerrar sesión invalidando el token de refresco y limpiando la sesión local. |
 | RF-04 | Recuperación de contraseña: solicitud de restablecimiento y cambio mediante token con expiración; la respuesta no revela si el correo existe. |
-| RF-05 | Consultar y actualizar el perfil, y cambiar la contraseña propiaa. |
+| RF-05 | Consultar y actualizar el perfil, y cambiar la contraseña propia de los usuarios. |
 | RF-06 | Gestión de usuarios: alta, edición, desactivación y filtro por rol/estado. |
 
 ### Clientes, técnicos y catálogos
