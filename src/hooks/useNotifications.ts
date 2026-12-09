@@ -5,7 +5,7 @@
  * Los bloques internos se documentan con comentarios para facilitar su lectura.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { EventoNotificacion } from '@servigest/shared';
 import {
   API_URL,
@@ -34,32 +34,30 @@ export function usarNotificaciones(): EstadoNotificaciones {
   const { user } = usarAutenticacion();
   const queryClient = useQueryClient();
   const aviso = usarAviso();
-  const [cantidadNoLeidas, establecerCantidadNoLeidas] = useState(0);
   const [conectado, establecerConectado] = useState(false);
   const reconnectRef = useRef<number | null>(null);
   const abortRef = useRef<AbortController | null>(null);
 
-  const refrescarNoLeidas = useCallback(async () => {
-    // Condición: !user.
-    if (!user) return;
-    // Bloque con manejo controlado de errores.
-    try {
+  // El contador vive en la caché compartida de React Query: todas las copias
+  // del hook (sidebar, páginas) ven el mismo valor y se actualizan juntas.
+  const conteoQuery = useQuery({
+    queryKey: ['notifications', 'unread', user?.id ?? 'anon'],
+    queryFn: async () => {
       const response = await api.listar<ElementoNotificacion>('/notificaciones?page=1&pageSize=1');
-      establecerCantidadNoLeidas(response.meta.unreadCount ?? 0);
-    } catch {
-      // El badge no debe romper la sesiÃ³n si la consulta falla.
-    }
-  }, [user]);
+      return response.meta.unreadCount ?? 0;
+    },
+    enabled: Boolean(user),
+  });
+  const cantidadNoLeidas = user ? (conteoQuery.data ?? 0) : 0;
+
+  const refrescarNoLeidas = useCallback(async () => {
+    await queryClient.invalidateQueries({ queryKey: ['notifications', 'unread'] });
+  }, [queryClient]);
 
   useEffect(() => {
     // Condición: !user.
-    if (!user) {
-      establecerCantidadNoLeidas(0);
-      establecerConectado(false);
-      return;
-    }
-    void refrescarNoLeidas();
-  }, [user, refrescarNoLeidas]);
+    if (!user) establecerConectado(false);
+  }, [user]);
 
   useEffect(() => {
     // Condición: !user.

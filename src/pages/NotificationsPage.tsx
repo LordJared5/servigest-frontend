@@ -9,6 +9,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import { usarAviso } from '../components/Toast';
+import { usarNotificaciones } from '../hooks/useNotifications';
 import { BloqueVacio, BloqueError, BloqueCarga } from '../components/Feedback';
 import { Icono } from '../components/Icon';
 import { Tarjeta, EncabezadoPagina, Paginacion } from '../components/Ui';
@@ -37,6 +38,7 @@ const TYPE_LABELS: Record<string, string> = {
  */
 export function PaginaNotificaciones() {
   const aviso = usarAviso();
+  const { refrescarNoLeidas } = usarNotificaciones();
   const queryClient = useQueryClient();
   const [page, setPage] = useState(1);
   const [unreadOnly, setUnreadOnly] = useState(false);
@@ -54,6 +56,8 @@ export function PaginaNotificaciones() {
 
   const invalidate = () => {
     void queryClient.invalidateQueries({ queryKey: ['notifications'] });
+    // El badge del menú se calcula con un fetch propio, no con React Query.
+    void refrescarNoLeidas();
   };
 
   const markRead = async (notification: ElementoNotificacion) => {
