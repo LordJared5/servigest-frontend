@@ -364,7 +364,7 @@ tbody td { border-color: var(--edge); }
 }
 .status-resuelta, .status-aprobada, .badge.brand, .priority-media {
   background: rgba(115, 149, 174, 0.12) !important;
-  color: var(--accent) !important;
+  color: var(--accent-deep) !important;
   border-color: rgba(115, 149, 174, 0.35) !important;
 }
 .status-registrada, .status-asignada, .priority-critica, .priority-alta {
@@ -399,6 +399,7 @@ input:focus, select:focus, textarea:focus {
 .specialty-option { border: 1px solid var(--edge); border-radius: 12px; background: #fff; }
 .specialty-option.selected { border-color: var(--accent); background: rgba(85, 122, 149, 0.06); }
 .site-card { border: 1px solid var(--edge); border-radius: 12px; background: #fff; }
+.site-card[role='button'] { cursor: pointer; }
 .site-card:hover, .site-card:focus-within { border-color: var(--support); box-shadow: none; }
 
 /* ---------- Avisos, callouts, timelines y modal ---------- */
@@ -426,7 +427,7 @@ input:focus, select:focus, textarea:focus {
 .modal-backdrop { background: rgba(93, 92, 97, 0.28); }
 
 /* ---------- Toasts de la app ---------- */
-.toast { background: #fff; border: 1px solid var(--edge); border-radius: 12px; }
+.toast { background: #fff; color: var(--text); border: 1px solid var(--edge); border-radius: 12px; }
 .toast-success { border-color: var(--accent); }
 .toast-error { border-color: var(--taupe); }
 .toast strong { font-family: var(--sans); font-weight: 500; letter-spacing: 0; font-size: 0.82rem; }
@@ -664,6 +665,59 @@ input:focus, select:focus, textarea:focus {
   box-shadow: none;
 }
 .dashboard-grid { gap: 24px; }
+
+/* Texto largo en historial y descripción: se ajusta en lugar de desbordar */
+.timeline p,
+.description-text {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: pre-wrap;
+  max-width: 100%;
+}
+.timeline li > div { min-width: 0; flex: 1; }
+
+.callout,
+.alert,
+.banner,
+.detail-list dd,
+.inline-facts dd,
+.value-code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: pre-wrap;
+  max-width: 100%;
+}
+.card,
+.callout { min-width: 0; }
+
+/* Tarjetas independientes: más separación y sombra suave para que no se vean unidas */
+.page { gap: 28px; }
+.grid,
+.grid-2,
+.grid-form,
+.detail-grid,
+.stat-grid,
+.site-grid,
+.dashboard-grid { gap: 28px; }
+.detail-main,
+.detail-side,
+.side-panel { gap: 32px; }
+.form-stack { gap: 20px; }
+.form-row { gap: 20px; }
+.card {
+  box-shadow: 0 8px 22px -14px rgba(93, 92, 97, 0.24);
+}
+
+/* Sin bordes divisorios: las tarjetas se separan por espacio y sombra, no por líneas */
+.card,
+.stat-card,
+.table-card,
+.side-panel,
+.split-detail,
+.detail-main,
+.detail-side {
+  border: 0;
+}
 
 /* ---------- Especialidades: lista limpia, sin pastillas ---------- */
 .specialties-list { flex-direction: column; flex-wrap: nowrap; gap: 6px; }

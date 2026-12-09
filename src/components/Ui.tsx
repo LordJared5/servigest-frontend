@@ -131,6 +131,10 @@ export function Modal({
 }) {
   const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  // Evita que el efecto se reejecute en cada render (por ejemplo, al escribir
+  // en un textarea) y robe el foco del campo.
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     // Condición: !open.
@@ -153,7 +157,7 @@ export function Modal({
       // Condición: event.key === 'Escape'.
       if (event.key === 'Escape') {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
 
@@ -184,7 +188,7 @@ export function Modal({
       document.removeEventListener('keydown', handleKeyDown);
       previouslyFocused?.focus();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   // Condición: !open.
   if (!open) return null;

@@ -487,11 +487,19 @@ export function PaginaClientes() {
 
                 <div className="site-grid">
                   {sitesQuery.data?.map((site) => (
-                    <button
+                    <div
                       key={site.id}
-                      type="button"
+                      role="button"
+                      tabIndex={0}
+                      aria-pressed={site.id === selectedSiteId}
                       className={combinarClases('site-card', site.id === selectedSiteId && 'selected')}
                       onClick={() => setSelectedSiteId(site.id)}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                          event.preventDefault();
+                          setSelectedSiteId(site.id);
+                        }
+                      }}
                     >
                       <div className="row-between">
                         <strong>{site.name}</strong>
@@ -509,7 +517,7 @@ export function PaginaClientes() {
                           )}
                         </span>
                       )}
-                    </button>
+                    </div>
                   ))}
                 </div>
               </Tarjeta>

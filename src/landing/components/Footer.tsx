@@ -33,11 +33,6 @@ export function Footer() {
               </span>
             </a>
             <p>Orden, trazabilidad y claridad para cada solicitud de servicio técnico de tu organización.</p>
-            <div className="lp-footer__sociales">
-              <a href="#contacto" onClick={(evento) => irA(evento, 'contacto')} aria-label="LinkedIn de ServiGestión"><IconoLanding name="linkedin" size={18} /></a>
-              <a href="#contacto" onClick={(evento) => irA(evento, 'contacto')} aria-label="Perfil social de ServiGestión"><IconoLanding name="twitter" size={18} /></a>
-              <a href="#contacto" onClick={(evento) => irA(evento, 'contacto')} aria-label="Instagram de ServiGestión"><IconoLanding name="instagram" size={18} /></a>
-            </div>
           </div>
 
           <nav className="lp-footer__col" aria-label="Enlaces de la empresa">
@@ -59,8 +54,8 @@ export function Footer() {
           <div className="lp-footer__col">
             <h3>Contacto</h3>
             <span><IconoLanding name="pin" size={16} /> Guayaquil, Ecuador</span>
-            <span><IconoLanding name="mail" size={16} /> hola@servigestion.ec</span>
-            <span><IconoLanding name="phone" size={16} /> +593 4 000 0000</span>
+            <span><IconoLanding name="mail" size={16} /> contacto@servigestion.ec</span>
+            <span><IconoLanding name="phone" size={16} /> +593 98 038 0511</span>
             <a className="lp-footer__cta" href="#contacto" onClick={(evento) => irA(evento, 'contacto')}>
               Solicitar demo <IconoLanding name="arrow" size={15} />
             </a>

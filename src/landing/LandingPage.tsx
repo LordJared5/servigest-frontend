@@ -150,8 +150,8 @@ export function LandingPage() {
                 Sin letra pequeña ni compromisos.
               </p>
               <ul className="lp-contacto__datos">
-                <li><IconoLanding name="mail" size={19} /> hola@servigestion.ec</li>
-                <li><IconoLanding name="phone" size={19} /> +593 4 000 0000</li>
+                <li><IconoLanding name="mail" size={19} /> contacto@servigestion.ec</li>
+                <li><IconoLanding name="phone" size={19} /> +593 98 038 0511</li>
                 <li><IconoLanding name="pin" size={19} /> Guayaquil, Ecuador</li>
               </ul>
             </div>
