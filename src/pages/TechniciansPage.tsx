@@ -204,6 +204,18 @@ export function PaginaTecnicos() {
     }
   };
 
+  const activarTecnico = async (technician: Tecnico) => {
+    // Bloque con manejo controlado de errores.
+    try {
+      await api.actualizar(`/tecnicos/${technician.id}/activar`, {});
+      aviso.exito('Técnico activado');
+      void queryClient.invalidateQueries({ queryKey: ['technicians'] });
+      void queryClient.invalidateQueries({ queryKey: ['users'] });
+    } catch (err) {
+      aviso.fallo('No se pudo activar el técnico', mensajeError(err));
+    }
+  };
+
   const toggleAvailability = async (technician: Tecnico) => {
     const next = technician.availability === 'DISPONIBLE' ? 'NO_DISPONIBLE' : 'DISPONIBLE';
     // Bloque con manejo controlado de errores.
@@ -319,12 +331,20 @@ export function PaginaTecnicos() {
                             <button type="button" className="btn btn-ghost btn-sm" onClick={() => openEdit(technician)}>
                               Editar
                             </button>
-                            <button type="button" className="btn btn-ghost btn-sm" onClick={() => void toggleAvailability(technician)}>
-                              {technician.availability === 'DISPONIBLE' ? 'Pausar' : 'Activar'}
-                            </button>
-                            <button type="button" className="btn btn-danger btn-sm" onClick={() => void deactivate(technician)}>
-                              Desactivar
-                            </button>
+                            {technician.user.status === 'ACTIVO' ? (
+                              <>
+                                <button type="button" className="btn btn-ghost btn-sm" onClick={() => void toggleAvailability(technician)}>
+                                  {technician.availability === 'DISPONIBLE' ? 'Pausar' : 'Activar'}
+                                </button>
+                                <button type="button" className="btn btn-danger btn-sm" onClick={() => void deactivate(technician)}>
+                                  Desactivar
+                                </button>
+                              </>
+                            ) : (
+                              <button type="button" className="btn btn-ghost btn-sm" onClick={() => void activarTecnico(technician)}>
+                                Activar
+                              </button>
+                            )}
                           </div>
                         </td>
                       )}
